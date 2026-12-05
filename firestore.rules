@@ -1,0 +1,23 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // User-owned campus notices and checklists.
+    match /users/{uid}/notices/{noticeId} {
+      allow read, write: if isOwner(uid);
+    }
+
+    // Debug connection check record written by the signed-in owner.
+    match /users/{uid}/debug/{docId} {
+      allow read, write: if isOwner(uid);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
