@@ -246,10 +246,7 @@ void main() {
 
     expect(find.text('Saved checklists'), findsOneWidget);
     expect(jsonDecode(store.entries['settings']!)['model'], 'gemini-3.5-pro');
-    expect(
-      requestedUrls.last,
-      '/v1beta/models/gemini-3.5-pro:generateContent',
-    );
+    expect(requestedUrls.last, '/v1beta/models/gemini-3.5-pro:generateContent');
 
     await tester.tap(find.byTooltip('AI settings'));
     await tester.pumpAndSettle();
@@ -291,7 +288,10 @@ void main() {
     expect(store.calendarReminders, hasLength(1));
     final reminder = store.calendarReminders.single;
     expect(reminder['title'], demoOriginal.title);
-    expect(reminder['description'], contains('Deadline: ${demoOriginal.deadline}'));
+    expect(
+      reminder['description'],
+      contains('Deadline: ${demoOriginal.deadline}'),
+    );
     expect(reminder['beginTimeMillis'], isNull);
 
     final parsed = tryParseDeadlineDate('Dec 20, 2026');

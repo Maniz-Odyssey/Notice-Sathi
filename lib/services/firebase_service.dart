@@ -7,7 +7,11 @@ import 'package:google_sign_in/google_sign_in.dart';
 enum AuthActionStatus { signedIn, cancelled, unavailable, error }
 
 class AuthActionResult {
-  const AuthActionResult({required this.status, required this.message, this.user});
+  const AuthActionResult({
+    required this.status,
+    required this.message,
+    this.user,
+  });
 
   final AuthActionStatus status;
   final String message;
@@ -163,7 +167,8 @@ class FirebaseService {
     if (user == null) {
       return const FirestoreCheckResult(
         ok: false,
-        message: 'Sign in with Google first to test owner-only Firestore rules.',
+        message:
+            'Sign in with Google first to test owner-only Firestore rules.',
       );
     }
 
@@ -183,7 +188,8 @@ class FirebaseService {
       if (!snapshot.exists) {
         return const FirestoreCheckResult(
           ok: false,
-          message: 'Write completed, but the debug document could not be read back.',
+          message:
+              'Write completed, but the debug document could not be read back.',
         );
       }
       return FirestoreCheckResult(

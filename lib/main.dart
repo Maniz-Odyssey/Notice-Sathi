@@ -24,7 +24,8 @@ DateTime? tryParseDeadlineDate(String? raw) {
   final iso = DateTime.tryParse(trimmed);
   if (iso != null) return DateTime(iso.year, iso.month, iso.day, 9);
 
-  final slashYmd = RegExp(r'^(\d{4})[/-](\d{1,2})[/-](\d{1,2})$').firstMatch(trimmed);
+  final slashYmd = RegExp(r'^(\d{4})[/-](\d{1,2})[/-](\d{1,2})$')
+      .firstMatch(trimmed);
   if (slashYmd != null) {
     final y = int.parse(slashYmd.group(1)!);
     final m = int.parse(slashYmd.group(2)!);
@@ -35,20 +36,33 @@ DateTime? tryParseDeadlineDate(String? raw) {
   }
 
   const months = {
-    'jan': 1, 'january': 1,
-    'feb': 2, 'february': 2,
-    'mar': 3, 'march': 3,
-    'apr': 4, 'april': 4,
+    'jan': 1,
+    'january': 1,
+    'feb': 2,
+    'february': 2,
+    'mar': 3,
+    'march': 3,
+    'apr': 4,
+    'april': 4,
     'may': 5,
-    'jun': 6, 'june': 6,
-    'jul': 7, 'july': 7,
-    'aug': 8, 'august': 8,
-    'sep': 9, 'sept': 9, 'september': 9,
-    'oct': 10, 'october': 10,
-    'nov': 11, 'november': 11,
-    'dec': 12, 'december': 12,
+    'jun': 6,
+    'june': 6,
+    'jul': 7,
+    'july': 7,
+    'aug': 8,
+    'august': 8,
+    'sep': 9,
+    'sept': 9,
+    'september': 9,
+    'oct': 10,
+    'october': 10,
+    'nov': 11,
+    'november': 11,
+    'dec': 12,
+    'december': 12,
   };
-  final dmy = RegExp(r'^(\d{1,2})\s+([A-Za-z]+),?\s+(\d{4})$').firstMatch(trimmed);
+  final dmy = RegExp(r'^(\d{1,2})\s+([A-Za-z]+),?\s+(\d{4})$')
+      .firstMatch(trimmed);
   if (dmy != null) {
     final m = months[dmy.group(2)!.toLowerCase()];
     final d = int.parse(dmy.group(1)!);
@@ -57,7 +71,8 @@ DateTime? tryParseDeadlineDate(String? raw) {
       return DateTime(y, m, d, 9);
     }
   }
-  final mdy = RegExp(r'^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$').firstMatch(trimmed);
+  final mdy = RegExp(r'^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$')
+      .firstMatch(trimmed);
   if (mdy != null) {
     final m = months[mdy.group(1)!.toLowerCase()];
     final d = int.parse(mdy.group(2)!);

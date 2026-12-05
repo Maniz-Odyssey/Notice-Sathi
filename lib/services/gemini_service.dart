@@ -51,7 +51,10 @@ class GeminiService {
   );
 
   static const List<({String id, String label})> curatedModels = [
-    (id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite (Fast & light)'),
+    (
+      id: 'gemini-3.5-flash-lite',
+      label: 'Gemini 3.5 Flash-Lite (Fast & light)',
+    ),
     (id: 'gemini-3.5-flash', label: 'Gemini 3.5 Flash (Balanced)'),
     (id: 'gemini-3.5-pro', label: 'Gemini 3.5 Pro (Most capable)'),
     (id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash'),
@@ -233,7 +236,10 @@ class GeminiService {
         errorMessage: 'Enter a Gemini API key first.',
       );
     }
-    final uri = Uri.https('generativelanguage.googleapis.com', '/v1beta/models');
+    final uri = Uri.https(
+      'generativelanguage.googleapis.com',
+      '/v1beta/models',
+    );
     try {
       final request = http.Request('GET', uri)
         ..followRedirects = false
