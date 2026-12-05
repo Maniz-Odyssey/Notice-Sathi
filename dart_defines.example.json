@@ -1,4 +1,4 @@
 {
-  "GEMINI_API_KEY": "REPLACE_WITH_YOUR_GEMINI_API_KEY",
-  "GEMINI_MODEL": "gemini-2.5-flash"
+  "GEMINI_API_KEY": "replace-with-your-debug-key",
+  "GEMINI_MODEL": "gemini-3.5-flash-lite"
 }

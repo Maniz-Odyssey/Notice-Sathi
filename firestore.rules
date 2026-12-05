@@ -8,7 +8,11 @@ service cloud.firestore {
 
     // User-owned campus notices and checklists.
     match /users/{uid}/notices/{noticeId} {
-      allow read, write: if isOwner(uid);
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.id == noticeId
+        && request.resource.data.notice.demo == false
+        && !request.resource.data.notice.keys().hasAny(['photoId', 'photo', 'bytes']);
     }
 
     // Debug connection check record written by the signed-in owner.
