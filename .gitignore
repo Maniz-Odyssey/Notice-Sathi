@@ -72,3 +72,8 @@ dart_defines.*.json
 .firebase/
 firebase-debug.log*
 firestore-debug.log*
+
+# Local Firebase configuration
+/android/app/google-services.json
+/lib/firebase_options.dart
+/.firebaserc
